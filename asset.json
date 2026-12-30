@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "flush-door",
+  "title": "Flush door",
+  "description": "One adjustable flat door for Blender, with solid edges and an optional kick plate.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/flush-door",
+  "tags": [
+    "building",
+    "door",
+    "dorm",
+    "house",
+    "modern",
+    "office",
+    "wood"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
