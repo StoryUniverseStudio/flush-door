@@ -1,24 +1,67 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "flush-door",
   "title": "Flush door",
   "description": "One adjustable flat door for Blender, with solid edges and an optional kick plate.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/flush-door",
-  "tags": [
-    "building",
-    "door",
-    "dorm",
-    "house",
-    "modern",
-    "office",
-    "wood"
-  ],
+  "tags": ["building", "door", "dorm", "house", "modern", "office", "wood"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "door-914", "name": "Door 914", "offer": {"kind": "node_group", "name": "Flush door"}, "settings": {"Seed": 1}},
+    {
+      "id": "door-762-with-kick-plate",
+      "name": "Door 762 with kick plate",
+      "offer": {"kind": "node_group", "name": "Flush door"},
+      "settings": {"Seed": 2, "Width": 0.762, "Height": 2.032, "Kick plate": 0.2}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Flush door",
+        "kind": "node_group",
+        "file": "Flush door.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.914, "min": 0.4, "max": 1.5},
+          {"name": "Height", "type": "number", "unit": "m", "default": 2.134, "min": 1.0, "max": 3.0},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.0445, "min": 0.02, "max": 0.08},
+          {
+            "name": "Edging",
+            "type": "number",
+            "unit": "m",
+            "default": 0.008,
+            "min": 0.002,
+            "max": 0.04,
+            "description": "Strips of solid wood along both sides"
+          },
+          {
+            "name": "Kick plate",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.5,
+            "description": "The height of a metal plate at the bottom. 0 leaves it off"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Face", "Edge", "Plate"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Flush door", "kind": "object", "file": "Flush door.blend"}
+    ]
   }
 }
